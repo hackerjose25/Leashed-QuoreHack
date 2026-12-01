@@ -13,8 +13,9 @@ key stolen, server hacked) can only make payments the rules allow, for as long a
 |---|---|
 | Category | Build Before Q-Day (QoreChain Developer Fest 2026) · **Post-Quantum AI Agents** |
 | Network | QoreChain testnet `qorechain-diana` · EVM chain id `9800` |
-| Live demo | _TODO: Vercel URL_ |
-| Video | _TODO_ |
+| Live demo | [leashed-app.vercel.app](https://leashed-app.vercel.app/) |
+| Code | [github.com/hackerjose25/Leashed-QuoreHack](https://github.com/hackerjose25/Leashed-QuoreHack) |
+| Video | [Demo on YouTube (2:42)](https://www.youtube.com/watch?v=KQuIzIsUtEw) |
 | LeashedVault v2 | [`0xeca1e419d4f4f3a11c38dfd377c4198b7b87d997`](https://explore.qore.network/address/0xeca1e419d4f4f3a11c38dfd377c4198b7b87d997): checks the agent's PQC key on-chain via the `0x…0A02` precompile (address passed to the constructor and stored `immutable`) |
 | LeashedVault v1 | [`0xd995932bb8e0d6ee2234d4be3989052e8c339bf4`](https://explore.qore.network/address/0xd995932bb8e0d6ee2234d4be3989052e8c339bf4): original deploy, now the Q-Day drill target (emptied into v2) |
 | fUSD (fest token, 6 dp) | [`0x97143B771D34ddb9130b807b135Ae675A5a963CA`](https://explore.qore.network/address/0x97143B771D34ddb9130b807b135Ae675A5a963CA) |
@@ -79,7 +80,7 @@ user / invoice ──▶ Gemini (tools)                       invoice text = unt
 
 ### Live on testnet ✅
 
-Run by the agent account `0xf649…5EeF` through its vault-only window:
+Run on 13 Nov 2026 against **LeashedVault v1** (`0xd995…9bf4`, before v2 was deployed) by the agent account `0xf649…5EeF` through its vault-only window:
 
 ```text
 agent window opened: 50 txs, 3 QOR, targets=[0xd995…9bf4]        tx 6DA1E974…BD03
@@ -165,7 +166,7 @@ All chain work goes through [`@qorechain/sdk`](ops/package.json) (TypeScript) an
 | Q-Day drill (throwaway) | `qor1hdz92mycj3h7tcncsjx7uaxpaurjhgh9fuel5y` | `0xbB44556C98946FE5E278848Dee74C1eF072Ba2E5` | ✅ registered |
 | QoreX funding wallet | `qor139tww2lgnls9vucxdmq02s6cass60d3ukctyze` | — | ✅ (registered by QoreX) |
 
-Vault policy (v1 and v2): **1000** fUSD per payment · **2000** per day · owner approval **above 500** · vendors capped at 500.
+Vault policy (v1 and v2): **1000** fUSD per payment · **2000** per day · owner approval **above 500** · vendors capped at 500. An owner-approved request waives the per-payment and per-vendor caps; the vendor whitelist and daily cap still apply.
 
 ## The dashboard
 
@@ -246,6 +247,13 @@ Listed honestly so nothing here reads as a claim:
 - **Recorded attack evidence** for a leaked key with no window (`pqc` 26) and the wrong-target case (`pqc` 27).
 - **Two-stage QCAI contract audit:** both report links and a findings → changes changelog will go here.
 - **Stretch:** QoreSeal-encrypted invoices; owner approval verified on-chain via the PQC verify precompile.
+
+## Credits
+
+- Contracts: [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts), [Hardhat](https://hardhat.org)
+- Chain: [`@qorechain/sdk`](https://docs.qorechain.io), `@qorechain/pqc`, `@qorechain/qoreseal`, `@qorechain/qorescan`, [viem](https://viem.sh)
+- Web: [Next.js](https://nextjs.org), React, Tailwind CSS, Framer Motion, Lucide
+- AI agent: Google Gemini via `@google/genai`
 
 ## License
 
